@@ -1,0 +1,49 @@
+# ============================================================================
+# C-DDQN-MEC: Python dependencies
+# ============================================================================
+# Generated for the official implementation of:
+#   Amzil, Hanini, El Kafhali (2026) — Computing (Springer)
+#
+# Install with:
+#     pip install -r requirements.txt
+#
+# Tested with Python 3.10–3.12
+# ============================================================================
+
+# Deep learning framework
+torch>=2.0.0,<3.0.0
+torchvision>=0.15.0
+
+# Numerical computing
+numpy>=1.24.0,<2.0.0
+scipy>=1.10.0
+
+# Configuration management
+pyyaml>=6.0
+
+# Data manipulation and analysis
+pandas>=2.0.0
+
+# Plotting and visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# RL utilities (optional but recommended)
+gymnasium>=0.28.0
+
+# Logging and experiment tracking
+tensorboard>=2.13.0
+
+# Type hints support
+typing-extensions>=4.5.0
+
+# ============================================================================
+# Notes:
+# - Pinned major versions to ensure long-term reproducibility
+# - For CUDA support, install PyTorch following the official instructions:
+#   https://pytorch.org/get-started/locally/
+# - Tested on Linux (Ubuntu 22.04), Windows 10/11, macOS 13+
+# ============================================================================

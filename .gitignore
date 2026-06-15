@@ -1,0 +1,298 @@
+# ============================================================================
+# .gitignore for C-DDQN-MEC PyTorch project
+# ============================================================================
+# Comprehensive ignore patterns for:
+# - Python bytecode and packaging artifacts
+# - Virtual environments
+# - PyTorch checkpoints and tensors
+# - IDE/editor configurations
+# - OS-specific files
+# - Experiment outputs (logs, plots)
+# - Sensitive credentials
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Python
+# ----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# ----------------------------------------------------------------------------
+# Virtual environments
+# ----------------------------------------------------------------------------
+venv/
+env/
+ENV/
+.venv/
+.env
+.python-version
+pipenv/
+poetry/
+
+# ----------------------------------------------------------------------------
+# Jupyter / IPython
+# ----------------------------------------------------------------------------
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# ----------------------------------------------------------------------------
+# PyTorch / Deep Learning
+# ----------------------------------------------------------------------------
+# Model checkpoints (large binaries — distribute via Releases or Zenodo)
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# TensorBoard logs
+runs/
+logs/
+tensorboard_logs/
+tb_logs/
+events.out.tfevents.*
+
+# Weights & Biases
+wandb/
+
+# MLflow
+mlruns/
+
+# ONNX / TorchScript exports
+*.onnx
+*.torchscript
+
+# CUDA cache
+.cache/
+
+# ----------------------------------------------------------------------------
+# Experiment outputs
+# ----------------------------------------------------------------------------
+# Keep the directories but ignore their contents (use .gitkeep)
+results/*
+!results/.gitkeep
+!results/figures/
+results/figures/*
+!results/figures/.gitkeep
+
+# Trained models and intermediate outputs
+trained_models/
+checkpoints/
+saved_models/
+
+# Generated plots and figures
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+*.eps
+!docs/figures/*.png
+!docs/figures/*.pdf
+!README_figures/*
+
+# CSV / data exports
+*.csv
+*.tsv
+!config/*.csv
+!data/sample_*.csv
+
+# ----------------------------------------------------------------------------
+# IDE / Editors
+# ----------------------------------------------------------------------------
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# Atom
+.atom/
+
+# ----------------------------------------------------------------------------
+# Operating System
+# ----------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ----------------------------------------------------------------------------
+# Sensitive information (CRITICAL — never commit)
+# ----------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.yaml
+secrets.json
+credentials.json
+config.local.yaml
+private/
+
+# AWS / cloud credentials
+.aws/
+.gcloud/
+.azure/
+
+# ----------------------------------------------------------------------------
+# Documentation builds
+# ----------------------------------------------------------------------------
+docs/_build/
+docs/_static/
+docs/_templates/
+site/
+
+# ----------------------------------------------------------------------------
+# Project-specific
+# ----------------------------------------------------------------------------
+# Temporary scratch files
+scratch/
+tmp/
+temp/
+TODO.md
+NOTES.md
+.notes/
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Compressed archives (large files — distribute separately)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ----------------------------------------------------------------------------
+# Allow specific exceptions (must come AFTER ignore patterns above)
+# ----------------------------------------------------------------------------
+!.gitkeep
+!.github/
+!.gitignore
+!requirements.txt
+!LICENSE
+!README.md

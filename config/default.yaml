@@ -1,0 +1,92 @@
+# ============================================================
+# C-DDQN-MEC  —  Default Configuration
+# All values correspond to Table 3 and Table 5 of the paper.
+# ============================================================
+
+# ── Environment ──────────────────────────────────────────────
+env:
+  num_users: 60                  # U  (sweep: 20,40,60,80,100)
+  num_servers: 5                 # M  (scalability sweep: 3,5,8,12)
+  area_side: 500                 # L [m]
+  slot_duration_ms: 10           # τ_slot [ms]
+  seed: 42
+
+# ── Mobility ─────────────────────────────────────────────────
+mobility:
+  v_min: 1.0                     # [m/s]
+  v_max: 5.0
+
+# ── Wireless channel (Equation 2) ────────────────────────────
+channel:
+  path_loss_exponent: 3.5        # α_PL
+  ref_distance: 1.0              # d₀ [m]
+  ref_gain_dB: -30.0             # ζ₀ in dB at d₀
+  noise_psd_dBm_Hz: -174.0       # N₀ [dBm/Hz]
+  tx_power_min_mW: 100           # P_u range [mW]
+  tx_power_max_mW: 200
+
+# ── Task generation (Table 3) ─────────────────────────────────
+tasks:
+  traffic_type: poisson          # 'poisson' | 'pareto_onoff'
+  hurst_parameter: 0.8           # H for Pareto ON/OFF (Figure 11)
+  input_size_min_Mbits: 0.5      # B_u range [Mbits]
+  input_size_max_Mbits: 2.0
+  comp_intensity_min: 800        # κ^bit_u range [cycles/bit]
+  comp_intensity_max: 1000
+
+# ── Server compute (Table 3) ──────────────────────────────────
+server:
+  capacity_vcpu_min: 4           # C_j range [vCPUs]
+  capacity_vcpu_max: 8
+  cycles_per_vcpu: 1000000000    # Φ_slot [cycles/vCPU/slot] = 10^9
+  avg_task_cycles: 1000000000    # κ̄ [cycles] = 10^9
+  W_max_MHz: 10.0                # W^max_j [MHz]
+
+# ── Delay constraint ──────────────────────────────────────────
+constraint:
+  delay_bound_ms: 40             # D^max [ms]
+
+# ── Utility weights (Equation 11, Table 3) ───────────────────
+utility:
+  rho_s: 1.0                     # throughput weight
+  beta: 0.5                      # coverage weight
+  omega_C: 2.0                   # capacity overload penalty ω_C
+  omega_H: 0.5                   # handover penalty ω_H
+
+# ── C-DDQN hyperparameters (Table 5) ─────────────────────────
+agent:
+  gamma: 0.99                    # discount factor
+  lr: 1.0e-4                     # learning rate
+  batch_size: 128
+  buffer_size: 100000            # 10^5
+  target_update_period: 200      # C_upd
+  eps_start: 1.0                 # ε-greedy start
+  eps_end: 0.05
+  eps_decay_steps: 100000
+  hidden_sizes: [128, 128]
+  K: 3                           # top-K candidate set size
+  L: 4                           # bandwidth discretisation levels
+  bw_levels: [0.1, 0.25, 0.5, 1.0]   # fractions of W^max_j
+
+# ── CMDP / Lagrangian (Table 5) ───────────────────────────────
+cmdp:
+  eta: 0.001                     # dual step size η
+  gamma1: 0.05                   # capacity constraint threshold Γ₁
+  gamma2: 0.10                   # delay constraint threshold Γ₂
+  alpha_mu: 0.1                  # smoothing factor α_μ (Equation 18)
+  epsilon0: 1.0e-6               # stability constant ε₀
+
+# ── Training ──────────────────────────────────────────────────
+training:
+  total_steps: 200000            # 2 × 10^5
+  eval_interval: 1000
+  save_interval: 10000
+  num_seeds: 10
+  results_dir: results/
+
+# ── PPO-MEC baseline (Section 5.2) ───────────────────────────
+ppo:
+  lr: 3.0e-4
+  eps_clip: 0.2
+  k_epochs: 4
+  update_every: 2000
